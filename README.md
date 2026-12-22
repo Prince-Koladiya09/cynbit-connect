@@ -1,5 +1,12 @@
 # Cynbit Connect
 
+## [Open the live application →](https://cynbit-connect.vercel.app)
+
+The application is deployed on Vercel with a Neon PostgreSQL database.
+[Start an enquiry](https://cynbit-connect.vercel.app/enquiry) ·
+[Track an enquiry](https://cynbit-connect.vercel.app/track) ·
+[Admin sign-in](https://cynbit-connect.vercel.app/admin/login)
+
 **Author:** Prince Koladiya · Full Stack Developer Intern assessment
 
 A complete enquiry workflow built on the public Cynbit homepage design, with separate business and student enquiry paths, secure progress tracking, customer communication, staff management, reporting and consultation scheduling.
@@ -96,7 +103,7 @@ node -e "console.log(require('bcryptjs').hashSync('choose-your-own-long-password
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
-Edit .env: set DATABASE_URL to your PostgreSQL connection, ADMIN_EMAIL to your desired sign-in email, ADMIN_PASSWORD_HASH to the generated bcrypt hash, SESSION_SECRET and IP_HASH_SECRET to separate freshly generated values. Generate the password hash locally without committing your password. Wrap the bcrypt hash in single quotes in .env; Next.js expands dollar signs in .env files, so **escape each dollar sign as backslash-dollar** for local Next.js loading, or pass ADMIN_PASSWORD_HASH directly as a process environment variable. For Docker Compose, use the literal hash inside single quotes in .env (Compose treats single quoted values literally). If the hash fails on local setup, use PowerShell `$env:ADMIN_PASSWORD_HASH = 'your-literal-hash'` before starting the server.
+Edit .env: set DATABASE_URL to your PostgreSQL connection, ADMIN_EMAIL to your desired sign-in email, ADMIN_PASSWORD_HASH to the generated bcrypt hash, SESSION_SECRET and IP_HASH_SECRET to separate freshly generated values. Set APP_URL=http://localhost:3000 when using the default `npm run dev` port. Generate the password hash locally without committing your password. Wrap the bcrypt hash in single quotes in .env; Next.js expands dollar signs in .env files, so **escape each dollar sign as backslash-dollar** for local Next.js loading, or pass ADMIN_PASSWORD_HASH directly as a process environment variable. For Docker Compose, use the literal hash inside single quotes in .env (Compose treats single quoted values literally). If the hash fails on local setup, use PowerShell `$env:ADMIN_PASSWORD_HASH = 'your-literal-hash'` before starting the server.
 
 Create the database (e.g. connect) using PostgreSQL or a hosted Neon/Supabase project. Then:
 
@@ -109,13 +116,13 @@ Open http://localhost:3000. Admin login: http://localhost:3000/admin/login. Trac
 
 ### Docker Compose
 
-Copy .env.example to .env, set POSTGRES_PASSWORD to a random URL-safe password and the credentials listed above. Use plain literal bcrypt hash single-quoted in the Compose environment file. Keep APP_URL=http://localhost:3000 and COOKIE_SECURE=false for local testing.
+Copy .env.example to .env, set POSTGRES_PASSWORD to a random URL-safe password and the credentials listed above. Use plain literal bcrypt hash single-quoted in the Compose environment file. Keep APP_URL=http://localhost:3001 and COOKIE_SECURE=false for local testing.
 
 ```sh
 docker compose up --build
 ```
 
-Compose starts a PostgreSQL 16 service with a persistent volume, waits for it to be healthy and applies the committed migration before starting the Next.js production server. To stop use docker compose down (the database volume remains). Do not use down -v unless you intend to remove all stored enquiries.
+Compose starts a PostgreSQL 16 service with a persistent volume, waits for it to be healthy and applies the committed migration before starting the Next.js production server at http://localhost:3001. To stop use docker compose down (the database volume remains). Do not use down -v unless you intend to remove all stored enquiries.
 
 ### Production hosting
 
@@ -123,7 +130,7 @@ Compose starts a PostgreSQL 16 service with a persistent volume, waits for it to
 - Set required environment variables in the hosting environment. Use the literal bcrypt hash in the environment settings (no escaping there).
 - Run `npm run db:migrate` against the production database before switching traffic. Never use reset on a live database.
 - Set APP_URL to your deployed HTTPS origin, COOKIE_SECURE=true, and TRUST_PROXY=true only when behind a trusted proxy that strips/overwrites X-Forwarded-For. Without a trusted proxy, the app deliberately uses a single shared rate-limit bucket.
-- Configure SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_APP_PASSWORD and SMTP_FROM for actual delivery. Use a mailbox/provider authorized to send those messages. Without SMTP, notifications stay pending and the admin can retry after configuration.
+- Configure SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_APP_PASSWORD and SMTP_FROM for actual delivery. Use a mailbox/provider authorized to send those messages. Without SMTP, notifications stay pending. The current Vercel deployment does not have SMTP configured.
 - Configure OPENAI_API_KEY and optionally OPENAI_MODEL for AI summarization. The admin explicitly confirms the transmission of enquiry text before requesting AI. Without an API key the local extractive summary still works.
 - The appointment scheduler offers pre-defined half-hour starts over the next two weeks on weekdays, displayed in each visitor’s local timezone. It manages appointment requests in the database; administrator confirmation is required. It does not create an external calendar invite or video meeting automatically.
 - This application is indexed off by default because it is an independent assessment project. Coordinate official branding, content, privacy notice, production URL and data retention requirements before accepting actual customers.
