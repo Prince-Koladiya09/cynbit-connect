@@ -70,7 +70,7 @@ endobj
 10 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (../README.md)
+/S /URI /Type /Action /URI (https://github.com/Prince-Koladiya09/cynbit-connect/blob/main/README.md)
 >> /Border [ 0 0 0 ] /Rect [ 283.8097 439.9698 322.7425 450.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -94,14 +94,14 @@ endobj
 13 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (test-results/ui-audit/)
+/S /URI /Type /Action /URI (https://github.com/Prince-Koladiya09/cynbit-connect/tree/main/docs/test-results/ui-audit)
 >> /Border [ 0 0 0 ] /Rect [ 215.3171 361.9698 292.1917 372.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 14 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (test-results/ui-audit/interaction-trace.json.gz)
+/S /URI /Type /Action /URI (https://github.com/Prince-Koladiya09/cynbit-connect/blob/main/docs/test-results/ui-audit/interaction-trace.json.gz)
 >> /Border [ 0 0 0 ] /Rect [ 343.8013 333.9698 451.0196 344.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -118,28 +118,28 @@ endobj
 16 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (test-results/ui-audit/lighthouse.json)
+/S /URI /Type /Action /URI (https://github.com/Prince-Koladiya09/cynbit-connect/blob/main/docs/test-results/ui-audit/lighthouse.json)
 >> /Border [ 0 0 0 ] /Rect [ 348.3602 680.9698 409.0698 691.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 17 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (test-results/ui-audit/browser-audit.json)
+/S /URI /Type /Action /URI (https://github.com/Prince-Koladiya09/cynbit-connect/blob/main/docs/test-results/ui-audit/browser-audit.json)
 >> /Border [ 0 0 0 ] /Rect [ 58 564.9698 139.4246 575.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 18 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (test-results/ui-audit/react-profile.json)
+/S /URI /Type /Action /URI (https://github.com/Prince-Koladiya09/cynbit-connect/blob/main/docs/test-results/ui-audit/react-profile.json)
 >> /Border [ 0 0 0 ] /Rect [ 354.9453 440.9698 390.35 451.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 19 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (test-results/ui-audit/react-profile.txt)
+/S /URI /Type /Action /URI (https://github.com/Prince-Koladiya09/cynbit-connect/blob/main/docs/test-results/ui-audit/react-profile.txt)
 >> /Border [ 0 0 0 ] /Rect [ 425.768 440.9698 463.1811 451.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
@@ -590,7 +590,7 @@ endobj
 endobj
 36 0 obj
 <<
-/Author (Prince Koladiya) /CreationDate (D:20261222182912+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261222182912+05'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
+/Author (Prince Koladiya) /CreationDate (D:20261222182956+05'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261222182956+05'00') /Producer (ReportLab PDF Library - www.reportlab.com) 
   /Subject (\(unspecified\)) /Title (Cynbit Connect Technical Report) /Trapped /False
 >>
 endobj
@@ -675,46 +675,46 @@ xref
 0000001078 00000 n 
 0000001283 00000 n 
 0000001488 00000 n 
-0000001653 00000 n 
-0000001839 00000 n 
-0000002071 00000 n 
-0000002246 00000 n 
-0000002446 00000 n 
-0000002678 00000 n 
-0000002868 00000 n 
-0000003055 00000 n 
-0000003246 00000 n 
-0000003437 00000 n 
-0000003683 00000 n 
-0000003918 00000 n 
-0000159655 00000 n 
-0000201721 00000 n 
-0000202059 00000 n 
-0000243040 00000 n 
-0000243310 00000 n 
-0000244061 00000 n 
-0000281858 00000 n 
-0000282104 00000 n 
-0000283239 00000 n 
-0000283988 00000 n 
-0000313649 00000 n 
-0000313907 00000 n 
-0000315080 00000 n 
-0000315150 00000 n 
-0000315454 00000 n 
-0000315567 00000 n 
-0000316395 00000 n 
-0000319137 00000 n 
-0000322808 00000 n 
-0000326440 00000 n 
-0000329432 00000 n 
-0000332423 00000 n 
-0000335387 00000 n 
-0000336275 00000 n 
+0000001712 00000 n 
+0000001898 00000 n 
+0000002130 00000 n 
+0000002371 00000 n 
+0000002638 00000 n 
+0000002870 00000 n 
+0000003127 00000 n 
+0000003381 00000 n 
+0000003639 00000 n 
+0000003897 00000 n 
+0000004143 00000 n 
+0000004378 00000 n 
+0000160115 00000 n 
+0000202181 00000 n 
+0000202519 00000 n 
+0000243500 00000 n 
+0000243770 00000 n 
+0000244521 00000 n 
+0000282318 00000 n 
+0000282564 00000 n 
+0000283699 00000 n 
+0000284448 00000 n 
+0000314109 00000 n 
+0000314367 00000 n 
+0000315540 00000 n 
+0000315610 00000 n 
+0000315914 00000 n 
+0000316027 00000 n 
+0000316855 00000 n 
+0000319597 00000 n 
+0000323268 00000 n 
+0000326900 00000 n 
+0000329892 00000 n 
+0000332883 00000 n 
+0000335847 00000 n 
+0000336735 00000 n 
 trailer
 <<
 /ID 
-[<9df97c24f4479a16e4e83996e7f8b2e7><9df97c24f4479a16e4e83996e7f8b2e7>]
+[<7741625a8158eb0bb5a949ddaa9fddeb><7741625a8158eb0bb5a949ddaa9fddeb>]
 % ReportLab generated PDF document -- digest (http://www.reportlab.com)
 
 /Info 36 0 R
@@ -722,5 +722,5 @@ trailer
 /Size 47
 >>
 startxref
-336757
+337217
 %%EOF
