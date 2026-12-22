@@ -14,6 +14,23 @@ A full-stack enquiry application for businesses and students. Visitors can submi
 
 The live app runs on Vercel with a Neon PostgreSQL database.
 
+### Local test administrator
+
+For an isolated local test database, configure the following temporary credentials:
+
+| Field | Test value |
+| --- | --- |
+| Email | `admin@example.test` |
+| Password | `test-admin-password` |
+
+Set `ADMIN_EMAIL=admin@example.test` in your local `.env`. Generate `ADMIN_PASSWORD_HASH` from the test password using the command below, then store the hash as described in the local setup instructions.
+
+```powershell
+node -e "console.log(require('bcryptjs').hashSync('test-admin-password',12))"
+```
+
+These credentials are intended for local testing with fictional data. The live deployment uses its own administrator credentials.
+
 ## Run locally
 
 **Local address** — [http://localhost:3100](http://localhost:3100)
