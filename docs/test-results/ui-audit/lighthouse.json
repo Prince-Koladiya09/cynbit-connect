@@ -1,0 +1,508 @@
+[
+  {
+    "page": "home",
+    "formFactor": "mobile",
+    "lighthouseVersion": "13.9.1",
+    "scores": {
+      "performance": 71,
+      "accessibility": 83,
+      "best-practices": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1383.831,
+      "largest-contentful-paint": 2851.492,
+      "total-blocking-time": 1140.585,
+      "cumulative-layout-shift": 0,
+      "speed-index": 2900.882,
+      "total-byte-weight": 294034
+    },
+    "findings": [
+      {
+        "id": "first-contentful-paint",
+        "title": "First Contentful Paint",
+        "displayValue": "1.4 s",
+        "score": 0.97
+      },
+      {
+        "id": "largest-contentful-paint",
+        "title": "Largest Contentful Paint",
+        "displayValue": "2.9 s",
+        "score": 0.82
+      },
+      {
+        "id": "speed-index",
+        "title": "Speed Index",
+        "displayValue": "2.9 s",
+        "score": 0.95
+      },
+      {
+        "id": "total-blocking-time",
+        "title": "Total Blocking Time",
+        "displayValue": "1,140 ms",
+        "score": 0.22
+      },
+      {
+        "id": "max-potential-fid",
+        "title": "Max Potential First Input Delay",
+        "displayValue": "720 ms",
+        "score": 0.01
+      },
+      {
+        "id": "interactive",
+        "title": "Time to Interactive",
+        "displayValue": "3.1 s",
+        "score": 0.95
+      },
+      {
+        "id": "mainthread-work-breakdown",
+        "title": "Minimize main-thread work",
+        "displayValue": "3.9 s",
+        "score": 0
+      },
+      {
+        "id": "color-contrast",
+        "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+        "score": 0
+      },
+      {
+        "id": "heading-order",
+        "title": "Heading elements are not in a sequentially-descending order",
+        "score": 0
+      },
+      {
+        "id": "link-in-text-block",
+        "title": "Links rely on color to be distinguishable.",
+        "score": 0
+      },
+      {
+        "id": "list",
+        "title": "Lists do not contain only `<li>` elements and script supporting elements (`<script>` and `<template>`).",
+        "score": 0
+      },
+      {
+        "id": "listitem",
+        "title": "List items (`<li>`) are not contained within `<ul>`, `<ol>` or `<menu>` parent elements.",
+        "score": 0
+      },
+      {
+        "id": "unused-javascript",
+        "title": "Reduce unused JavaScript",
+        "displayValue": "Est savings of 21 KiB",
+        "score": 0.5
+      },
+      {
+        "id": "legacy-javascript-insight",
+        "title": "Legacy JavaScript",
+        "displayValue": "Est savings of 12 KiB",
+        "score": 0.5
+      },
+      {
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree",
+        "score": 0
+      },
+      {
+        "id": "render-blocking-insight",
+        "title": "Render-blocking requests",
+        "score": 0.5
+      }
+    ]
+  },
+  {
+    "page": "home",
+    "formFactor": "desktop",
+    "lighthouseVersion": "13.9.1",
+    "scores": {
+      "performance": 100,
+      "accessibility": 87,
+      "best-practices": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 337.435,
+      "largest-contentful-paint": 574.153,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.013,
+      "speed-index": 494.239,
+      "total-byte-weight": 294034
+    },
+    "findings": [
+      {
+        "id": "max-potential-fid",
+        "title": "Max Potential First Input Delay",
+        "displayValue": "100 ms",
+        "score": 0.96
+      },
+      {
+        "id": "color-contrast",
+        "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+        "score": 0
+      },
+      {
+        "id": "heading-order",
+        "title": "Heading elements are not in a sequentially-descending order",
+        "score": 0
+      },
+      {
+        "id": "list",
+        "title": "Lists do not contain only `<li>` elements and script supporting elements (`<script>` and `<template>`).",
+        "score": 0
+      },
+      {
+        "id": "listitem",
+        "title": "List items (`<li>`) are not contained within `<ul>`, `<ol>` or `<menu>` parent elements.",
+        "score": 0
+      },
+      {
+        "id": "unused-javascript",
+        "title": "Reduce unused JavaScript",
+        "displayValue": "Est savings of 21 KiB",
+        "score": 0.5
+      },
+      {
+        "id": "legacy-javascript-insight",
+        "title": "Legacy JavaScript",
+        "displayValue": "Est savings of 12 KiB",
+        "score": 0.5
+      },
+      {
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree",
+        "score": 0
+      },
+      {
+        "id": "render-blocking-insight",
+        "title": "Render-blocking requests",
+        "displayValue": "Est savings of 60 ms",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "page": "enquiry",
+    "formFactor": "mobile",
+    "lighthouseVersion": "13.9.1",
+    "scores": {
+      "performance": 99,
+      "accessibility": 98,
+      "best-practices": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1211.279,
+      "largest-contentful-paint": 1211.279,
+      "total-blocking-time": 92,
+      "cumulative-layout-shift": 0.019,
+      "speed-index": 1211.279,
+      "total-byte-weight": 257904
+    },
+    "findings": [
+      {
+        "id": "first-contentful-paint",
+        "title": "First Contentful Paint",
+        "displayValue": "1.2 s",
+        "score": 0.99
+      },
+      {
+        "id": "total-blocking-time",
+        "title": "Total Blocking Time",
+        "displayValue": "90 ms",
+        "score": 0.98
+      },
+      {
+        "id": "max-potential-fid",
+        "title": "Max Potential First Input Delay",
+        "displayValue": "200 ms",
+        "score": 0.66
+      },
+      {
+        "id": "interactive",
+        "title": "Time to Interactive",
+        "displayValue": "2.6 s",
+        "score": 0.98
+      },
+      {
+        "id": "heading-order",
+        "title": "Heading elements are not in a sequentially-descending order",
+        "score": 0
+      },
+      {
+        "id": "bf-cache",
+        "title": "Page prevented back/forward cache restoration",
+        "displayValue": "2 failure reasons",
+        "score": 0
+      },
+      {
+        "id": "legacy-javascript-insight",
+        "title": "Legacy JavaScript",
+        "displayValue": "Est savings of 12 KiB",
+        "score": 0.5
+      },
+      {
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree",
+        "score": 0
+      },
+      {
+        "id": "render-blocking-insight",
+        "title": "Render-blocking requests",
+        "displayValue": "Est savings of 600 ms",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "page": "enquiry",
+    "formFactor": "desktop",
+    "lighthouseVersion": "13.9.1",
+    "scores": {
+      "performance": 100,
+      "accessibility": 98,
+      "best-practices": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 328.614,
+      "largest-contentful-paint": 328.614,
+      "total-blocking-time": 0.5,
+      "cumulative-layout-shift": 0.005,
+      "speed-index": 328.614,
+      "total-byte-weight": 257904
+    },
+    "findings": [
+      {
+        "id": "heading-order",
+        "title": "Heading elements are not in a sequentially-descending order",
+        "score": 0
+      },
+      {
+        "id": "bf-cache",
+        "title": "Page prevented back/forward cache restoration",
+        "displayValue": "2 failure reasons",
+        "score": 0
+      },
+      {
+        "id": "legacy-javascript-insight",
+        "title": "Legacy JavaScript",
+        "displayValue": "Est savings of 12 KiB",
+        "score": 0.5
+      },
+      {
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree",
+        "score": 0
+      },
+      {
+        "id": "render-blocking-insight",
+        "title": "Render-blocking requests",
+        "displayValue": "Est savings of 160 ms",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "page": "tracking",
+    "formFactor": "mobile",
+    "lighthouseVersion": "13.9.1",
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1221.992,
+      "largest-contentful-paint": 1221.992,
+      "total-blocking-time": 141.5,
+      "cumulative-layout-shift": 0.031,
+      "speed-index": 1221.992,
+      "total-byte-weight": 236352
+    },
+    "findings": [
+      {
+        "id": "first-contentful-paint",
+        "title": "First Contentful Paint",
+        "displayValue": "1.2 s",
+        "score": 0.99
+      },
+      {
+        "id": "total-blocking-time",
+        "title": "Total Blocking Time",
+        "displayValue": "140 ms",
+        "score": 0.95
+      },
+      {
+        "id": "max-potential-fid",
+        "title": "Max Potential First Input Delay",
+        "displayValue": "210 ms",
+        "score": 0.65
+      },
+      {
+        "id": "interactive",
+        "title": "Time to Interactive",
+        "displayValue": "2.5 s",
+        "score": 0.98
+      },
+      {
+        "id": "legacy-javascript-insight",
+        "title": "Legacy JavaScript",
+        "displayValue": "Est savings of 12 KiB",
+        "score": 0.5
+      },
+      {
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree",
+        "score": 0
+      },
+      {
+        "id": "render-blocking-insight",
+        "title": "Render-blocking requests",
+        "displayValue": "Est savings of 490 ms",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "page": "tracking",
+    "formFactor": "desktop",
+    "lighthouseVersion": "13.9.1",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 331.761,
+      "largest-contentful-paint": 331.761,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.001,
+      "speed-index": 331.761,
+      "total-byte-weight": 236352
+    },
+    "findings": [
+      {
+        "id": "legacy-javascript-insight",
+        "title": "Legacy JavaScript",
+        "displayValue": "Est savings of 12 KiB",
+        "score": 0.5
+      },
+      {
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree",
+        "score": 0
+      },
+      {
+        "id": "render-blocking-insight",
+        "title": "Render-blocking requests",
+        "displayValue": "Est savings of 140 ms",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "page": "login",
+    "formFactor": "mobile",
+    "lighthouseVersion": "13.9.1",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 1207.627,
+      "largest-contentful-paint": 1207.627,
+      "total-blocking-time": 101,
+      "cumulative-layout-shift": 0.033,
+      "speed-index": 1207.627,
+      "total-byte-weight": 241148
+    },
+    "findings": [
+      {
+        "id": "first-contentful-paint",
+        "title": "First Contentful Paint",
+        "displayValue": "1.2 s",
+        "score": 0.99
+      },
+      {
+        "id": "total-blocking-time",
+        "title": "Total Blocking Time",
+        "displayValue": "100 ms",
+        "score": 0.98
+      },
+      {
+        "id": "max-potential-fid",
+        "title": "Max Potential First Input Delay",
+        "displayValue": "160 ms",
+        "score": 0.8
+      },
+      {
+        "id": "interactive",
+        "title": "Time to Interactive",
+        "displayValue": "2.4 s",
+        "score": 0.98
+      },
+      {
+        "id": "bf-cache",
+        "title": "Page prevented back/forward cache restoration",
+        "displayValue": "2 failure reasons",
+        "score": 0
+      },
+      {
+        "id": "legacy-javascript-insight",
+        "title": "Legacy JavaScript",
+        "displayValue": "Est savings of 12 KiB",
+        "score": 0.5
+      },
+      {
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree",
+        "score": 0
+      },
+      {
+        "id": "render-blocking-insight",
+        "title": "Render-blocking requests",
+        "displayValue": "Est savings of 600 ms",
+        "score": 0
+      }
+    ]
+  },
+  {
+    "page": "login",
+    "formFactor": "desktop",
+    "lighthouseVersion": "13.9.1",
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100
+    },
+    "metrics": {
+      "first-contentful-paint": 335.535,
+      "largest-contentful-paint": 335.535,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0,
+      "speed-index": 335.535,
+      "total-byte-weight": 241148
+    },
+    "findings": [
+      {
+        "id": "bf-cache",
+        "title": "Page prevented back/forward cache restoration",
+        "displayValue": "2 failure reasons",
+        "score": 0
+      },
+      {
+        "id": "legacy-javascript-insight",
+        "title": "Legacy JavaScript",
+        "displayValue": "Est savings of 12 KiB",
+        "score": 0.5
+      },
+      {
+        "id": "network-dependency-tree-insight",
+        "title": "Network dependency tree",
+        "score": 0
+      },
+      {
+        "id": "render-blocking-insight",
+        "title": "Render-blocking requests",
+        "displayValue": "Est savings of 170 ms",
+        "score": 0
+      }
+    ]
+  }
+]
