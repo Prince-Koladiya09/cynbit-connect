@@ -1,0 +1,331 @@
+{
+  "mode": "development renderer, React DevTools hook",
+  "samples": {
+    "home": [
+      {
+        "component": "Home",
+        "durationMs": 5
+      },
+      {
+        "component": "Home",
+        "durationMs": 6
+      },
+      {
+        "component": "Home",
+        "durationMs": 6
+      },
+      {
+        "component": "Home",
+        "durationMs": 6
+      }
+    ],
+    "wizard": [
+      {
+        "component": "Wizard",
+        "durationMs": 17.8
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 6.4
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 6.4
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 6.4
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 5.3
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.2
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 4.3
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.7
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 4.9
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.8
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.8
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 5.1
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 4
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.7
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.4
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.6
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.9
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.3
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 4
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.5
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.6
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.4
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.4
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.4
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.6
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.6
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.4
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.9
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.9
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.4
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.3
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.4
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.5
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.3
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.5
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 9.7
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.2
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.7
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.2
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.3
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.3
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.4
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.2
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.3
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.6
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.6
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 4.2
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.7
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 4.3
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 4.2
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 4.7
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 3.9
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 4
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 5.9
+      },
+      {
+        "component": "Wizard",
+        "durationMs": 5
+      }
+    ],
+    "login": [
+      {
+        "component": "Login",
+        "durationMs": 3
+      },
+      {
+        "component": "Login",
+        "durationMs": 3
+      },
+      {
+        "component": "Login",
+        "durationMs": 3
+      },
+      {
+        "component": "Login",
+        "durationMs": 3
+      },
+      {
+        "component": "Login",
+        "durationMs": 1.5
+      },
+      {
+        "component": "Login",
+        "durationMs": 0.7
+      }
+    ],
+    "dashboard": [
+      {
+        "component": "Dashboard",
+        "durationMs": 5.4
+      },
+      {
+        "component": "Dashboard",
+        "durationMs": 5.4
+      },
+      {
+        "component": "Dashboard",
+        "durationMs": 5.4
+      },
+      {
+        "component": "Dashboard",
+        "durationMs": 5.4
+      },
+      {
+        "component": "Dashboard",
+        "durationMs": 37.9
+      },
+      {
+        "component": "Dashboard",
+        "durationMs": 13.9
+      },
+      {
+        "component": "Dashboard",
+        "durationMs": 55.1
+      },
+      {
+        "component": "Dashboard",
+        "durationMs": 52.7
+      }
+    ],
+    "detail": [
+      {
+        "component": "Detail",
+        "durationMs": 3.3
+      },
+      {
+        "component": "Detail",
+        "durationMs": 3.3
+      },
+      {
+        "component": "Detail",
+        "durationMs": 3.3
+      },
+      {
+        "component": "Detail",
+        "durationMs": 3.3
+      },
+      {
+        "component": "Detail",
+        "durationMs": 8.6
+      }
+    ]
+  }
+}
