@@ -2,7 +2,6 @@
 
 **Project author** — Prince Koladiya  
 **Revision** — 22 December 2026  
-**Evidence** — [validation record](VALIDATION.md) and [saved audit results](test-results/ui-audit/)
 
 ## 1. Problem statement
 
@@ -112,7 +111,7 @@ stateDiagram-v2
 
 ## 5. Verification and measured results
 
-Section 8 provides the full validation record, measurements, limitations and reproduction instructions. Evidence includes production build logs, Vitest, API integration, Playwright journeys, responsive screenshots, automated accessibility findings, browser interaction timings and traces, Lighthouse page metrics, and React profiling where supported by the development build.
+Section 8 provides the full validation record, measurements, limitations and reproduction instructions. The checks cover Vitest, API integration, Playwright journeys, responsive layouts, accessibility, browser interactions, Lighthouse metrics and React profiling.
 
 The Lighthouse mobile homepage scored **71/100 for performance** and **83/100 for accessibility** in one local run. Its LCP was 2.85 seconds and total blocking time was 1.14 seconds. Axe reported four homepage rule violations, covering contrast, link identification and list structure. The other six scanned page states had no automated violations. These results need manual accessibility review. The development React profile recorded a maximum Dashboard render of 55.1 ms in eight observed commits. Results and test conditions appear in Section 8.
 
@@ -152,7 +151,7 @@ This record covers the local audit of the current standalone Cynbit Connect appl
 | Keyboard | Mobile menu opened with Enter and closed with Escape. Login Tab order progressed from email to password to sign-in. |
 | Admin UI | Dashboard and enquiry controls loaded, and the email delivery panel and retry control were absent. |
 
-Raw logs, screenshots and data are in [test-results/ui-audit](test-results/ui-audit/). The browser audit includes one run of interaction timings, 43 ms for menu open, 429 ms for the wizard transition and 99 ms for filter response. These are local end-to-end automation timings and include Playwright and network overhead. The [compressed Chrome trace](test-results/ui-audit/interaction-trace.json.gz) covers the mobile menu and wizard actions and can be decompressed and loaded in Chrome DevTools Performance.
+The browser audit includes one run of interaction timings, 43 ms for menu open, 429 ms for the wizard transition and 99 ms for filter response. These are local end-to-end automation timings and include Playwright and network overhead.
 
 ### Lighthouse
 
@@ -169,17 +168,17 @@ Scores are from one local production-build run per page and form factor. Mobile 
 | Login | Mobile | 99 | 100 | 100 | 1208 | 101 | 0.033 |
 | Login | Desktop | 100 | 100 | 100 | 336 | 0 | 0 |
 
-The mobile homepage is the main performance concern in this run. Lighthouse identified JavaScript and main-thread work among the opportunities. Detailed findings and byte weights are in [lighthouse.json](test-results/ui-audit/lighthouse.json). The run preceded the production rebuild used for the final browser audit, with the same application source.
+The mobile homepage is the main performance concern in this run. Lighthouse identified JavaScript and main-thread work among the opportunities. The run preceded the production rebuild used for the final browser audit, with the same application source.
 
 ### Accessibility
 
-Axe was run at 390 px with WCAG 2 A/AA, 2.1 A/AA and 2.2 AA tags. It reported four rule violations on the homepage, affecting 45 contrast targets, one link in text, two list structures and nine list items. Each was reported with serious impact. The enquiry requirements and contact steps, tracking, login, dashboard and enquiry detail had no automated violations in the states scanned. The homepage and dashboard each had one rule needing manual review. The [browser audit JSON](test-results/ui-audit/browser-audit.json) contains selectors and rule links.
+Axe was run at 390 px with WCAG 2 A/AA, 2.1 A/AA and 2.2 AA tags. It reported four rule violations on the homepage, affecting 45 contrast targets, one link in text, two list structures and nine list items. Each was reported with serious impact. The enquiry requirements and contact steps, tracking, login, dashboard and enquiry detail had no automated violations in the states scanned. The homepage and dashboard each had one rule needing manual review.
 
 Automated results do not establish WCAG conformance. Screen reader testing, contrast review in context, keyboard coverage beyond the sampled actions, and testing with people remain outstanding.
 
 ### React component profiling
 
-A development-mode DevTools hook captured 4 Home commits with a maximum observed duration of 6 ms, 56 Wizard commits with a maximum of 17.8 ms, 6 Login commits with a maximum of 3 ms, 8 Dashboard commits with a maximum of 55.1 ms, and 5 Detail commits with a maximum of 8.6 ms. These are individual local observed React render durations, include profiling overhead and are not production benchmarks. [Samples](test-results/ui-audit/react-profile.json) and the [summary](test-results/ui-audit/react-profile.txt) are preserved.
+A development-mode DevTools hook captured 4 Home commits with a maximum observed duration of 6 ms, 56 Wizard commits with a maximum of 17.8 ms, 6 Login commits with a maximum of 3 ms, 8 Dashboard commits with a maximum of 55.1 ms, and 5 Detail commits with a maximum of 8.6 ms. These are individual local observed React render durations, include profiling overhead and are not production benchmarks.
 
 ### Reproduction
 
@@ -189,4 +188,4 @@ For the extra audits, install Lighthouse 13.9.1 and @axe-core/playwright 4.14.1 
 
 ### Boundaries
 
-No representative participant usability study, real-user metrics, screen-reader audit, hosted SMTP or external AI provider check was performed in this run. Historical SMTP and screenshot claims in older material are not evidence for this run. No production security review or accessibility certification is claimed.
+No representative participant usability study, real-user metrics, screen-reader audit, hosted SMTP or external AI provider check was performed in this run. No production security review or accessibility certification is claimed.
