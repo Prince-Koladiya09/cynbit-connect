@@ -1,17 +1,133 @@
-# Technical report — Cynbit Connect
-Author: Prince Koladiya
+﻿# Cynbit Connect Technical Report
 
-## Problem
-The live website has several business and student entry points, but its general contact experience does not visibly preserve the full visitor context or provide a public mechanism to follow an enquiry. A read-only browser review confirmed the public contact form and the separately paid BitElevate enrollment flow; this does not establish what exists inside Cynbit's private backend.
+**Project author** — Prince Koladiya  
+**Revision** — 22 December 2026  
+**Evidence** — [validation record](VALIDATION.md) and [saved audit results](test-results/ui-audit/)
 
-## Proposed improvement
-Preserve the homepage design and extend the enquiry journey from initial interest through review, follow-up, customer communication and a confirmed consultation. Business and student enquiries are handled by appropriate schemas and route-specific categories. Official enrollment remains at Cynbit.
+## 1. Problem statement
 
-## Technical choices
-Next.js App Router gives rendering, API handlers and protected pages in one deployable application. PostgreSQL and Prisma provide real persisted data, unique constraints, migrations, transactional status history and searchable enquiry records. Zod validates at both ends. The private tracking key protects updates from casual reference-ID exposure; administrator sessions use signed, expiring cookies and database revocation. Nodemailer uses an outbox so failed delivery does not discard enquiries. Recharts includes actual database-derived analytics without invented metrics.
+Cynbit's public pages present several entry points for business services and student programs. A visitor needs a way to submit requirements in context and check progress later. Staff need one place to review those requests, prioritize them, communicate securely and confirm consultations. This assessment extends the public visitor journey with a standalone application and its own data. It makes no assumptions about Cynbit's private systems.
 
-## Evaluation
-The meaningful outcome is a complete, testable enquiry lifecycle, with privacy separation between public and admin responses. See VALIDATION.md for measured verification. Conversion, customer satisfaction and production performance require field data after authorized integration; no invented uplift is reported.
+The acceptance criteria are a responsive homepage with clear business and student actions, validated submissions with a receipt, private progress tracking, a protected staff inbox, and an enquiry history that records status changes. The dashboard provides filters, analytics and CSV export. The latest interface revision places the enquiry actions below the hero copy, keeps bottom navigation within the mobile viewport, puts status editing with the enquiry history, and removes the Email delivery card and retry control from the dashboard.
 
-## Future production integration
-Cynbit would need to connect the new routes to its owned codebase/hosting and agree on API contracts, branding, retention, administrator identity, mail credentials and business calendar policies. This standalone implementation owns its own records and does not alter the original site.
+## 2. Technical stack and decisions
+
+| Layer | Choice | Reason and trade-off |
+|---|---|---|
+| Web framework | Next.js 15.5.31 App Router, React 19.1.1, TypeScript 5.9.3 | Pages and APIs share a deployable application and data contracts. Browser interactions use client components. Private admin pages check sessions on the server. |
+| UI | Tailwind CSS 3.4, local stylesheets and font assets, Recharts 2.15 | Reuses the captured homepage styling and supports responsive forms and database-derived charts. Recharts increases the dashboard's first-load JavaScript. |
+| Data | PostgreSQL with Prisma 6.19 | Foreign keys, unique constraints and transactions enforce relationships, prevent duplicate request IDs and keep status changes consistent. PostgreSQL is required for workflow tests. |
+| Validation | Zod 3.25 | Shared validation gives the form early feedback and lets route handlers validate independently of the browser. |
+| Admin and tracking | bcryptjs, jose and Node.js crypto APIs | A configured administrator password, revocable session, and separate private tracking credential support the two access patterns. |
+| Integrations | Nodemailer with PostgreSQL outbox, optional OpenAI API, local summary | Delivery attempts are decoupled from the enquiry transaction. The local summary works without an external API. External AI requires configuration and explicit administrator confirmation. |
+| Verification and delivery | Vitest, Playwright, Lighthouse, axe, Docker Compose and GitHub Actions | Unit, API and browser tests cover different failure modes. Lighthouse and axe add repeatable measurements and automated findings. |
+
+## 3. Architecture and interfaces
+
+```mermaid
+flowchart LR
+  V["Business or student visitor"] --> WEB["Next.js homepage, enquiry wizard and tracking"]
+  A["Administrator"] --> ADM["Protected dashboard and enquiry detail"]
+  WEB --> API["Route handlers and shared validation"]
+  ADM --> API
+  API --> DB[("PostgreSQL through Prisma")]
+  API --> WORK["Notification processing"]
+  WORK --> DB
+  WORK --> SMTP["Configured SMTP provider"]
+  API --> AI["Optional external summary provider"]
+```
+
+| Route | Purpose |
+|---|---|
+| `/`, `/enquiry` | Establish context, choose an audience and category, complete requirements and contact fields, review and submit. |
+| `/track` | Look up an enquiry with a reference and private key. View visitor-visible history and messages, reply and request a consultation. |
+| `/admin/login`, `/admin` | Sign in, review analytics, filter or page through the inbox, and export CSV. |
+| `/admin/enquiries/[id]` | Change status, priority and follow-up. Write public updates, internal notes and messages. Handle consultations and summaries. |
+| `POST /api/enquiries` | Validate and persist a new enquiry. A repeated request ID returns the existing receipt for the same submitter. |
+| `POST /api/track` and related actions | Return the public record, handle replies, list available slots and create bookings. |
+| `/api/admin/*` | Authenticate and revoke sessions, list and update enquiries, compute analytics and export records. |
+
+## 4. Implementation
+
+**Homepage and forms.** The home screen uses local copies of the rendered design assets and Next.js components for the enquiry features. The action row connects directly to the business and student forms. The fixed bottom navigation is a five-column mobile grid and is hidden from 768 px upward. The wizard validates each step, offers a review and uses an explicit consent control. Opt-in draft recovery saves non-sensitive selections for up to 24 hours. Successful submission supplies the reference and tracking key. Official non-home destinations still link to Cynbit.
+
+**Staff workflow.** The dashboard fetches paginated records and analytics. The detail page combines status editing and history. It enforces the allowed transitions in both the UI and API, preserves priority and follow-up fields, and records public changes alongside the enquiry update in a transaction. The API uses an optimistic concurrency check on the current record. Customer-facing messages and staff-only notes remain separate. The removed Email delivery card had shown the outbox totals and offered retries. The underlying delivery queue, notification API, customer contact fields and in-app messages remain available.
+
+**Data and scheduling.** PostgreSQL stores enquiries, history, messages, internal notes, appointments, notifications, admin sessions and rate-limit counters. The request ID and reference are unique. Appointment start times are unique, preventing competing bookings for the same time. Customers request a weekday slot and staff confirm or cancel it. The app does not create external calendar events.
+
+```mermaid
+erDiagram
+  ENQUIRY ||--o{ HISTORY : records
+  ENQUIRY ||--o{ MESSAGE : receives
+  ENQUIRY ||--o{ NOTE : has
+  ENQUIRY ||--o| APPOINTMENT : requests
+  ENQUIRY ||--o{ NOTIFICATION : queues
+  ENQUIRY {
+    uuid id PK
+    string referenceId UK
+    string requestId UK
+    string tokenHash
+    string status
+    datetime followUp
+  }
+  APPOINTMENT {
+    uuid id PK
+    uuid enquiryId FK
+    datetime startsAt UK
+    string status
+  }
+```
+
+```mermaid
+sequenceDiagram
+  actor Visitor
+  participant App
+  participant DB as PostgreSQL
+  actor Admin
+  Visitor->>App: Submit reviewed requirements
+  App->>DB: Transaction creates enquiry, history and outbox entry
+  App-->>Visitor: Reference and private tracking key
+  Admin->>App: Sign in and change status
+  App->>DB: Check session and save change with history
+  Visitor->>App: Look up with reference and key
+  App-->>Visitor: Return public status, history and messages
+  Visitor->>App: Request a consultation
+  Admin->>App: Confirm or cancel the request
+```
+
+```mermaid
+stateDiagram-v2
+  [*] --> Received
+  Received --> UnderReview
+  Received --> Closed
+  UnderReview --> WaitingForInformation
+  UnderReview --> OverviewReady
+  UnderReview --> Closed
+  WaitingForInformation --> UnderReview
+  WaitingForInformation --> Closed
+  OverviewReady --> Closed
+```
+
+**Privacy and reliability.** Admin cookies are HTTP-only and have an expiry. Each session is checked against a database record so sign-out can revoke it. Tracking responses expose selected fields and exclude contact email, internal notes and credential hashes. Request validation, origin checks and rate limits apply at the API. Notification entries are stored before delivery is attempted so an SMTP failure does not lose the enquiry. Production configuration requires HTTPS, strong secrets and an approved retention and access policy. No production security assessment is claimed.
+
+## 5. Verification and measured results
+
+See the [validation record](VALIDATION.md) for the current run, limitations, scores and reproduction instructions. Evidence includes production build logs, Vitest, API integration, Playwright journeys, responsive screenshots, automated accessibility findings, browser interaction timings and traces, Lighthouse page metrics, and React profiling where supported by the development build.
+
+The Lighthouse mobile homepage scored **71/100 for performance** and **83/100 for accessibility** in one local run. Its LCP was 2.85 seconds and total blocking time was 1.14 seconds. Axe reported four homepage rule violations, covering contrast, link identification and list structure. The other six scanned page states had no automated violations. These results need manual accessibility review. The development React profile recorded a maximum Dashboard render of 55.1 ms in eight observed commits. Results and test conditions appear in the validation record.
+
+The production build reported **116 kB** of first-load JavaScript for the homepage, **124 kB** for the enquiry route, **109 kB** for tracking, **107 kB** for login and **218 kB** for the admin dashboard. These are Next.js build estimates. Use the browser measurements for actual test-run transfer sizes and page paint timings. The expensive dashboard is a sensible starting point for an asset and chart review.
+
+## 6. Running and operating the application
+
+Use the lockfile and project scripts for dependency installation and Prisma generation. Configure `DATABASE_URL`, `APP_URL`, the administrator email and password hash, and separate session and IP hashing secrets. Run `npm run db:migrate`, `npm run build`, and `npm start`. The [README](../README.md) covers local development and Docker Compose. Do not reuse test accounts or test secrets in a deployed instance. Configure optional SMTP and AI credentials through deployment secrets when those integrations are approved.
+
+GitHub Actions can verify the application on changes. For local or CI integration and browser runs, use a dedicated database, a clean browser profile, fictional data and a disposable admin account. Back up production data, monitor delivery and API errors, and review retention, branding and integration policies before connecting the application to the live company workflow.
+
+## 7. Limits and follow-up
+
+- The assessment has its own app and database. Official registrations, newsletter links, company pages and the calendar workflow remain separate.
+- Local timings and simulated device conditions provide repeatable comparisons. Field data and representative usability sessions are needed to measure real-user responsiveness, completion and satisfaction.
+- Automated accessibility rules identify specific issues. Keyboard checks and assistive technology testing remain necessary to evaluate conformance.
+- Third-party SMTP, AI and production hosting behavior depend on deployment configuration. The current validation record distinguishes historical checks, current checks and workflows without live provider testing.
+
