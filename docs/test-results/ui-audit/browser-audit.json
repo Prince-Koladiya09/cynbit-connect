@@ -1,0 +1,349 @@
+{
+  "base": "http://127.0.0.1:3011",
+  "browser": "159.0.8154.108",
+  "layout": [
+    {
+      "page": "home",
+      "width": 320,
+      "scrollWidth": 320,
+      "bottomNav": "grid"
+    },
+    {
+      "page": "enquiry",
+      "width": 320,
+      "scrollWidth": 320
+    },
+    {
+      "page": "tracking",
+      "width": 320,
+      "scrollWidth": 320
+    },
+    {
+      "page": "login",
+      "width": 320,
+      "scrollWidth": 320
+    },
+    {
+      "page": "home",
+      "width": 390,
+      "scrollWidth": 390,
+      "bottomNav": "grid"
+    },
+    {
+      "page": "enquiry",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "page": "tracking",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "page": "login",
+      "width": 390,
+      "scrollWidth": 390
+    },
+    {
+      "page": "home",
+      "width": 768,
+      "scrollWidth": 768,
+      "bottomNav": "none"
+    },
+    {
+      "page": "enquiry",
+      "width": 768,
+      "scrollWidth": 768
+    },
+    {
+      "page": "tracking",
+      "width": 768,
+      "scrollWidth": 768
+    },
+    {
+      "page": "login",
+      "width": 768,
+      "scrollWidth": 768
+    },
+    {
+      "page": "home",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "bottomNav": "none"
+    },
+    {
+      "page": "enquiry",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "page": "tracking",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "page": "login",
+      "width": 1440,
+      "scrollWidth": 1440
+    }
+  ],
+  "accessibility": [
+    {
+      "page": "home",
+      "passedRules": 25,
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright",
+          "targets": [
+            [
+              ".hover\\:underline.underline-offset-4.text-primary"
+            ],
+            [
+              ".connect-context-wrap:nth-child(1) > .hover\\:border-primary\\/40.p-6[href$=\"services\"] > .opacity-60.tracking-\\[0\\.2em\\].text-\\[10px\\]"
+            ],
+            [
+              ".hover\\:border-secondary\\/40 > .opacity-60.tracking-\\[0\\.2em\\].text-\\[10px\\]"
+            ],
+            [
+              ".hover\\:border-tertiary\\/40 > .opacity-60.tracking-\\[0\\.2em\\].text-\\[10px\\]"
+            ],
+            [
+              ".text-primary-fixed-dim"
+            ],
+            [
+              ".connect-context-wrap:nth-child(4) > .hover\\:border-primary\\/40.p-6[href$=\"services\"] > .opacity-60.tracking-\\[0\\.2em\\].text-\\[10px\\]"
+            ],
+            [
+              ".connect-context-wrap:nth-child(1) > .hover\\:bg-white\\/20.border-white\\/20.bg-white\\/10 > .text-white.text-left > .text-white\\/60.text-\\[8px\\].tracking-\\[0\\.2em\\]"
+            ],
+            [
+              ".connect-context-wrap:nth-child(2) > .hover\\:bg-white\\/20.border-white\\/20.bg-white\\/10 > .text-white.text-left > .text-white\\/60.text-\\[8px\\].tracking-\\[0\\.2em\\]"
+            ],
+            [
+              ".connect-context-wrap:nth-child(3) > .hover\\:bg-white\\/20.border-white\\/20.bg-white\\/10 > .text-white.text-left > .text-white\\/60.text-\\[8px\\].tracking-\\[0\\.2em\\]"
+            ],
+            [
+              ".space-y-4 > .opacity-80.text-xl.leading-relaxed"
+            ],
+            [
+              ".hover\\:shadow-xl.bg-surface-container-lowest.p-8:nth-child(1) > .opacity-70.text-xs.leading-relaxed"
+            ],
+            [
+              ".hover\\:shadow-xl.bg-surface-container-lowest.p-8:nth-child(2) > .opacity-70.text-xs.leading-relaxed"
+            ],
+            [
+              "div:nth-child(1) > div > .text-center.rounded-\\[2\\.5rem\\].bg-white\\/5 > .opacity-40.tracking-\\[0\\.3em\\].text-white"
+            ],
+            [
+              "div:nth-child(2) > div > .text-center.rounded-\\[2\\.5rem\\].bg-white\\/5 > .opacity-40.tracking-\\[0\\.3em\\].text-white"
+            ],
+            [
+              "div:nth-child(3) > div > .text-center.rounded-\\[2\\.5rem\\].bg-white\\/5 > .opacity-40.tracking-\\[0\\.3em\\].text-white"
+            ],
+            [
+              "div:nth-child(4) > div > .text-center.rounded-\\[2\\.5rem\\].bg-white\\/5 > .opacity-40.tracking-\\[0\\.3em\\].text-white"
+            ],
+            [
+              "div:nth-child(1) > div > .gap-6.group.text-left > .text-primary\\/15.tabular-nums.shrink-0"
+            ],
+            [
+              "div:nth-child(1) > div > .gap-6.group.text-left > .space-y-2.text-left > .max-w-xs.group-hover\\:opacity-90.transition-opacity"
+            ],
+            [
+              "div:nth-child(2) > div > .gap-6.group.text-left > .text-primary\\/15.tabular-nums.shrink-0"
+            ],
+            [
+              "div:nth-child(2) > div > .gap-6.group.text-left > .space-y-2.text-left > .max-w-xs.group-hover\\:opacity-90.transition-opacity"
+            ],
+            [
+              "div:nth-child(3) > div > .gap-6.group.text-left > .text-primary\\/15.tabular-nums.shrink-0"
+            ],
+            [
+              "div:nth-child(3) > div > .gap-6.group.text-left > .space-y-2.text-left > .max-w-xs.group-hover\\:opacity-90.transition-opacity"
+            ],
+            [
+              "div:nth-child(4) > div > .gap-6.group.text-left > .text-primary\\/15.tabular-nums.shrink-0"
+            ],
+            [
+              "div:nth-child(4) > div > .gap-6.group.text-left > .space-y-2.text-left > .max-w-xs.group-hover\\:opacity-90.transition-opacity"
+            ],
+            [
+              "div:nth-child(5) > div > .gap-6.group.text-left > .text-primary\\/15.tabular-nums.shrink-0"
+            ],
+            [
+              "div:nth-child(5) > div > .gap-6.group.text-left > .space-y-2.text-left > .max-w-xs.group-hover\\:opacity-90.transition-opacity"
+            ],
+            [
+              "div:nth-child(6) > div > .gap-6.group.text-left > .text-primary\\/15.tabular-nums.shrink-0"
+            ],
+            [
+              "div:nth-child(6) > div > .gap-6.group.text-left > .space-y-2.text-left > .max-w-xs.group-hover\\:opacity-90.transition-opacity"
+            ],
+            [
+              ".border-b-2.pb-1.border-primary\\/20:nth-child(1)"
+            ],
+            [
+              ".border-b-2.pb-1.border-primary\\/20:nth-child(2)"
+            ],
+            [
+              ".border-b-2.pb-1.border-primary\\/20:nth-child(3)"
+            ],
+            [
+              ".border-b-2.pb-1.border-primary\\/20:nth-child(4)"
+            ],
+            [
+              ".border-b-2.pb-1.border-primary\\/20:nth-child(5)"
+            ],
+            [
+              ".border-b-2.pb-1.border-primary\\/20:nth-child(6)"
+            ],
+            [
+              ".border-b-2.pb-1.border-primary\\/20:nth-child(7)"
+            ],
+            [
+              ".border-b-2.pb-1.border-primary\\/20:nth-child(8)"
+            ],
+            [
+              ".border-b-2.pb-1.border-primary\\/20:nth-child(9)"
+            ],
+            [
+              "div:nth-child(1) > div > .hover\\:bg-white.bg-surface-container-low.hover\\:shadow-2xl > .mt-10.pt-10.border-t > .text-left > .text-primary\\/60.tracking-\\[0\\.2em\\]"
+            ],
+            [
+              "div:nth-child(2) > div > .hover\\:bg-white.bg-surface-container-low.hover\\:shadow-2xl > .mt-10.pt-10.border-t > .text-left > .text-primary\\/60.tracking-\\[0\\.2em\\]"
+            ],
+            [
+              "div:nth-child(3) > div > .hover\\:bg-white.bg-surface-container-low.hover\\:shadow-2xl > .mt-10.pt-10.border-t > .text-left > .text-primary\\/60.tracking-\\[0\\.2em\\]"
+            ],
+            [
+              "div:nth-child(4) > div > .hover\\:bg-white.bg-surface-container-low.hover\\:shadow-2xl > .mt-10.pt-10.border-t > .text-left > .text-primary\\/60.tracking-\\[0\\.2em\\]"
+            ],
+            [
+              ".tracking-\\[0\\.25em\\]"
+            ],
+            [
+              "a[href$=\"terms\"]"
+            ],
+            [
+              "a[href$=\"cookies\"]"
+            ],
+            [
+              ".tracking-\\[0\\.15em\\] > .hover\\:text-primary:nth-child(3)"
+            ]
+          ]
+        },
+        {
+          "id": "link-in-text-block",
+          "impact": "serious",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/link-in-text-block?application=playwright",
+          "targets": [
+            [
+              ".hover\\:underline.underline-offset-4.text-primary"
+            ]
+          ]
+        },
+        {
+          "id": "list",
+          "impact": "serious",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/list?application=playwright",
+          "targets": [
+            [
+              ".space-y-8:nth-child(1) > ul"
+            ],
+            [
+              ".space-y-8:nth-child(2) > ul"
+            ]
+          ]
+        },
+        {
+          "id": "listitem",
+          "impact": "serious",
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/listitem?application=playwright",
+          "targets": [
+            [
+              ".space-y-8:nth-child(1) > ul > div:nth-child(1) > div > li"
+            ],
+            [
+              ".space-y-8:nth-child(1) > ul > div:nth-child(2) > div > li"
+            ],
+            [
+              ".space-y-8:nth-child(1) > ul > div:nth-child(3) > div > li"
+            ],
+            [
+              ".space-y-8:nth-child(1) > ul > div:nth-child(4) > div > li"
+            ],
+            [
+              "div:nth-child(5) > div > li"
+            ],
+            [
+              ".space-y-8:nth-child(2) > ul > div:nth-child(1) > div > li"
+            ],
+            [
+              ".space-y-8:nth-child(2) > ul > div:nth-child(2) > div > li"
+            ],
+            [
+              ".space-y-8:nth-child(2) > ul > div:nth-child(3) > div > li"
+            ],
+            [
+              ".space-y-8:nth-child(2) > ul > div:nth-child(4) > div > li"
+            ]
+          ]
+        }
+      ],
+      "manualReview": [
+        "color-contrast"
+      ]
+    },
+    {
+      "page": "enquiry",
+      "passedRules": 27,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "page": "tracking",
+      "passedRules": 24,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "page": "login",
+      "passedRules": 24,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "page": "enquiry-contact",
+      "passedRules": 26,
+      "violations": [],
+      "manualReview": []
+    },
+    {
+      "page": "admin-dashboard",
+      "passedRules": 31,
+      "violations": [],
+      "manualReview": [
+        "color-contrast"
+      ]
+    },
+    {
+      "page": "admin-enquiry",
+      "passedRules": 27,
+      "violations": [],
+      "manualReview": []
+    }
+  ],
+  "tasks": {
+    "mobileMenuKeyboard": "pass",
+    "loginKeyboardOrder": "pass",
+    "emailDeliveryPanelRemoved": "pass",
+    "adminEnquiryControls": "pass"
+  },
+  "interactionsMs": {
+    "mobileMenuOpen": 43,
+    "wizardContinue": 429,
+    "adminFilters": 99
+  }
+}
