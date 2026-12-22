@@ -13,4 +13,275 @@ body{font-family:Manrope,Arial,sans-serif;background:var(--connect-surface);colo
 @media(max-width:700px){.connect-shell{padding:32px 16px}.connect-grid,.form-row{grid-template-columns:1fr}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.connect-card{padding:17px}.connect-nav{position:relative;padding:12px 16px}.connect-nav nav{gap:10px}.connect-nav nav a{font-size:10px}.stepper li{font-size:11px}.original-home .connect-audience{padding:24px 16px}.review{grid-template-columns:1fr}.review dd{margin-bottom:12px}.connect-footer{padding-bottom:100px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{header,footer,.connect-actions,.no-print,button{display:none!important}.connect-card{border:0;box-shadow:none;padding:0}.connect-shell{padding:0}.secret{display:none}}
-.connect-header-track{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#006067;white-space:nowrap}.connect-hero-audience{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.connect-hero-choice{display:inline-flex;border:1px solid #bdc9ca;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:800;color:#006067;background:#fff}.connect-hero-choice:hover{background:#e0f1f1}@media(max-width:400px){.connect-header-track{font-size:9px;letter-spacing:0}.connect-hero-audience{gap:6px}.connect-hero-choice{padding:6px 10px}}
+.connect-header-track{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:#006067;white-space:nowrap}
+
+/* ==============================================
+   CYNBIT CONNECT - HOMEPAGE DESIGN IMPROVEMENTS
+============================================== */
+
+/* Header actions */
+
+.original-home .connect-header-actions {
+  gap: 12px;
+}
+
+.original-home .connect-header-admin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 15px;
+
+  border: 1px solid #006067;
+  border-radius: 999px;
+
+  color: #006067;
+
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.original-home .connect-header-admin:hover {
+  background: #006067;
+  color: #ffffff;
+}
+
+/* ==============================================
+   FEATURED CYNBIT CONNECT SECTION
+============================================== */
+
+.connect-hero-label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--connect-primary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.connect-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+}
+
+.original-home .connect-hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 10px clamp(14px, 2vw, 30px);
+  border-radius: 999px;
+  font-size: clamp(14px, 1.25vw, 18px);
+  font-weight: 800;
+  transition: background .2s ease, color .2s ease;
+}
+
+.original-home .connect-hero-actions .connect-hero-primary {
+  background: var(--connect-primary);
+  color: white;
+  box-shadow: 0 6px 16px #00606726;
+}
+
+.original-home .connect-hero-primary:hover {
+  background: #004e54;
+}
+
+.original-home .connect-hero-actions .connect-hero-student {
+  padding-inline: 4px;
+  color: var(--connect-primary);
+}
+
+.original-home .connect-hero-student:hover {
+  text-decoration: underline;
+}
+
+.original-home .connect-hero-work {
+  background: #e8eeee;
+  color: var(--connect-ink);
+}
+
+.original-home .connect-hero-work:hover {
+  background: #d9e5e5;
+}
+
+.connect-bottom-nav {
+  display: none;
+}
+
+.connect-detail .connect-topline {
+  margin: 16px 0 18px;
+}
+
+.connect-detail .connect-topline h1 {
+  margin-bottom: 0;
+}
+
+.connect-status-history {
+  border-top: 1px solid #d7e2e2;
+  margin-top: 24px;
+  padding-top: 24px;
+}
+
+.connect-detail .connect-card > form > textarea {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 767px) {
+  .original-home > footer {
+    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .original-home > .connect-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    position: fixed;
+    inset: auto 0 0;
+    box-sizing: border-box;
+    padding: 10px 4px calc(10px + env(safe-area-inset-bottom, 0px));
+    z-index: 95;
+    background: rgba(247, 250, 250, .96);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid #d7e2e2;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -4px 20px #181c1d12;
+  }
+
+  .original-home > .connect-bottom-nav > a {
+    justify-self: center;
+    min-width: 0;
+    max-width: 100%;
+    padding: 6px 4px;
+    transform: none;
+    scale: none;
+  }
+
+  .connect-bottom-nav > a:first-child {
+    padding-inline: 10px;
+  }
+
+  .connect-bottom-nav > a > span:last-child {
+    font-size: clamp(8px, 2.2vw, 10px);
+    letter-spacing: .04em;
+  }
+}
+
+@media (max-width: 360px) {
+  .original-home .connect-hero-actions {
+    gap: 8px 10px;
+  }
+
+  .original-home .connect-hero-actions a {
+    padding-inline: 10px;
+  }
+}
+
+/* ==============================================
+   SERVICE AND PRODUCT CARD ALIGNMENT FIX
+============================================== */
+
+.original-home .connect-context-wrap {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+  min-width: 0;
+}
+
+.original-home .connect-context-wrap > a:first-child {
+  display: block;
+
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Preserve the existing product card flex layout. */
+
+.original-home .connect-context-wrap > a.flex:first-child {
+  display: flex;
+}
+
+/* Contextual enquiry buttons */
+
+.original-home .connect-context-wrap > .connect-context {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 38px;
+
+  padding: 8px 12px;
+
+  background: #e7f3f3;
+  color: #00565d;
+
+  border-radius: 10px;
+
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.original-home .connect-context-wrap > .connect-context:hover {
+  background: #006067;
+  color: #ffffff;
+}
+
+/* Preferred audience card */
+
+.original-home .connect-audience .preferred-card {
+  border: 2px solid #006067;
+}
+
+/* ==============================================
+   FORM VALIDATION AND ERROR STYLING
+============================================== */
+
+.connect-shell [aria-invalid="true"] {
+  border-color: #b3261e !important;
+
+  background: #fff7f6 !important;
+}
+
+.connect-shell .error-box ul {
+  padding-left: 20px;
+  margin: 8px 0 0;
+
+  list-style: disc;
+}
+
+/* ==============================================
+   MOBILE RESPONSIVE DESIGN
+============================================== */
+
+@media (max-width: 600px) {
+
+  .original-home .connect-header-actions {
+    gap: 6px;
+  }
+
+  .original-home .connect-header-admin {
+    padding: 6px 9px;
+    font-size: 10px;
+  }
+
+  .original-home .connect-header-track {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  .original-home header nav img {
+    max-width: clamp(72px, 25vw, 112px);
+    object-fit: contain;
+  }
+}
