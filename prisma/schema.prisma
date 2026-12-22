@@ -1,0 +1,103 @@
+generator client {
+ provider = "prisma-client-js"
+}
+datasource db {
+ provider = "postgresql"
+ url = env("DATABASE_URL")
+}
+enum Audience {
+ BUSINESS
+ STUDENT
+}
+enum Status {
+ NEW
+ UNDER_REVIEW
+ WAITING_INFO
+ OVERVIEW_READY
+ CLOSED
+}
+enum Priority {
+ LOW
+ NORMAL
+ HIGH
+}
+model Enquiry {
+ id String @id @default(uuid())
+ referenceId String @unique
+ tokenHash String
+ requestId String @unique
+ audience Audience
+ name String
+ email String
+ message String
+ category String
+ details Json
+ source String
+ status Status @default(NEW)
+ priority Priority @default(NORMAL)
+ followUp DateTime?
+ summary String?
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ firstResponse DateTime?
+ history History[]
+ messages Message[]
+ notes Note[]
+ appointment Appointment?
+ @@index([status, audience, createdAt])
+ @@index([createdAt])
+}
+model History {
+ id String @id @default(uuid())
+ enquiryId String
+ enquiry Enquiry @relation(fields:[enquiryId],references:[id],onDelete:Cascade)
+ status Status
+ note String
+ createdAt DateTime @default(now())
+ @@index([enquiryId,createdAt])
+}
+model Message {
+ id String @id @default(uuid())
+ enquiryId String
+ enquiry Enquiry @relation(fields:[enquiryId],references:[id],onDelete:Cascade)
+ sender String
+ body String
+ createdAt DateTime @default(now())
+ @@index([enquiryId,createdAt])
+}
+model Note {
+ id String @id @default(uuid())
+ enquiryId String
+ enquiry Enquiry @relation(fields:[enquiryId],references:[id],onDelete:Cascade)
+ body String
+ createdAt DateTime @default(now())
+}
+model Appointment {
+ id String @id @default(uuid())
+ enquiryId String @unique
+ enquiry Enquiry @relation(fields:[enquiryId],references:[id],onDelete:Cascade)
+ startsAt DateTime @unique
+ status String @default("REQUESTED")
+ createdAt DateTime @default(now())
+}
+model AdminSession {
+ id String @id
+ expiresAt DateTime
+}
+model RateLimit {
+ key String @id
+ count Int
+ resetAt DateTime
+}
+model Notification {
+ id String @id @default(uuid())
+ enquiryId String
+ recipient String
+ subject String
+ body String
+ status String @default("PENDING")
+ attempts Int @default(0)
+ createdAt DateTime @default(now())
+ sentAt DateTime?
+ @@index([status,createdAt])
+}
